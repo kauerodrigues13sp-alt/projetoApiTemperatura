@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeteoPulse | Previsão Meteorológica</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body id="body-app">
+
+    <div id="weather-bg" class="weather-bg"></div>
+    <div id="flash-effect" class="flash-effect"></div>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-cloud-sun-rain"></i>
+                <h2>MeteoPulse</h2>
+            </div>
+            
+            <form id="weather-form" autocomplete="off">
+                <div class="input-group">
+                    <label for="country">País</label>
+                    <select id="country" required>
+                        <option value="" disabled selected>Selecione um país</option>
+                        <option value="Brasil">Brasil</option>
+                        <option value="Portugal">Portugal</option>
+                        <option value="Argentina">Argentina</option>
+                        <option value="Estados Unidos">Estados Unidos</option>
+                        <option value="Espanha">Espanha</option>
+                        <option value="França">França</option>
+                        <option value="Itália">Itália</option>
+                        <option value="Alemanha">Alemanha</option>
+                        <option value="Japão">Japão</option>
+                        <option value="Canadá">Canadá</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="state">Estado / Província</label>
+                    <input type="text" id="state" list="states-list" placeholder="Selecione ou digite o estado" disabled>
+                    <datalist id="states-list"></datalist>
+                </div>
+
+                <div class="input-group">
+                    <label for="city">Cidade</label>
+                    <input type="text" id="city" list="cities-list" placeholder="Selecione ou digite a cidade" disabled required>
+                    <datalist id="cities-list"></datalist>
+                </div>
+
+                <button type="submit" id="btn-submit">
+                    <span>Consultar Tempo</span>
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </form>
+        </aside>
+
+        <main class="content">
+            <div id="loader" class="hidden">
+                <div class="spinner"></div>
+            </div>
+
+            <div id="weather-display" class="hidden">
+                <header class="location-header">
+                    <h1 id="location-name">--</h1>
+                    <p id="location-details">--</p>
+                </header>
+
+                <section class="current-weather">
+                    <div class="temp-box">
+                        <span id="current-temp">--</span>
+                        <span class="unit">°C</span>
+                    </div>
+                    <div class="weather-meta">
+                        <div class="meta-item">
+                            <i class="fa-solid fa-wind"></i>
+                            <span id="wind-speed">-- km/h</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fa-solid fa-droplet"></i>
+                            <span id="humidity">--%</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="forecast-section">
+                    <h3>Tendência para os Próximos 7 Dias</h3>
+                    <div class="chart-container">
+                        <canvas id="forecastChart"></canvas>
+                    </div>
+                </section>
+            </div>
+
+            <div id="placeholder">
+                <i class="fa-solid fa-earth-americas placeholder-icon"></i>
+                <h3>Selecione o País, Estado e Cidade para carregar a previsão.</h3>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
